@@ -1,0 +1,35 @@
+
+  <h2 mat-dialog-title>Nuevo Registro de Inventario</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" mat-dialog-content>
+    <mat-form-field  class="full-width">
+      <mat-label>UUID del Producto</mat-label>
+      <input matInput formControlName="productUuid" />
+      <mat-error *ngIf="form.get('productUuid')?.hasError('required')">Campo requerido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field  class="full-width">
+      <mat-label>Categoría</mat-label>
+      <input matInput formControlName="category" />
+    </mat-form-field>
+
+    <mat-form-field  class="full-width">
+      <mat-label>Cantidad</mat-label>
+      <input type="number" matInput formControlName="quantity" />
+    </mat-form-field>
+
+    <mat-form-field  class="full-width">
+      <mat-label>Cantidad Reservada</mat-label>
+      <input type="number" matInput formControlName="reservedQuantity" />
+    </mat-form-field>
+
+    <mat-form-field  class="full-width">
+      <mat-label>Ubicación</mat-label>
+      <input matInput formControlName="wareHouseLocation" />
+    </mat-form-field>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Guardar</button>
+      <button mat-button mat-dialog-close>Cancelar</button>
+    </div>
+  </form>

@@ -1,0 +1,12 @@
+<mat-card *ngIf="product">
+  <mat-card-title>{{ product.name }}</mat-card-title>
+  <mat-card-content>
+    <p><strong>Descripción:</strong> {{ product.description }}</p>
+    <p><strong>Categoría:</strong> {{ product.category }}</p>
+    <p><strong>Precio:</strong> {{ product.price | currency }}</p>
+    <p><strong>Cantidad:</strong> {{ product.quantity }}</p>
+    <p><strong>Creado:</strong> {{ product.createdAt | date:'medium' }}</p>
+  </mat-card-content>
+
+  <button mat-button color="primary" routerLink="/products">Volver</button>
+</mat-card>

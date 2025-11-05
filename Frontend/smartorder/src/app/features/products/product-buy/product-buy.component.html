@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>Comprar {{ data.name }}</h2>
+    <mat-dialog-content>
+      <p>Stock disponible: <strong>{{ data.quantity }}</strong></p>
+
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Cantidad a comprar</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="quantity"
+          [max]="data.quantity"
+          [min]="1"
+        />
+      </mat-form-field>
+
+      <p *ngIf="quantity > data.quantity" class="error">
+        ❌ La cantidad no puede exceder el stock disponible
+      </p>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+      <button mat-button (click)="cancel()">Cancelar</button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="quantity < 1 || quantity > data.quantity"
+        (click)="buy()"
+      >
+        Comprar
+      </button>
+    </mat-dialog-actions>
