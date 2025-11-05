@@ -1,0 +1,141 @@
+version: "3.9"
+
+services:
+  # ======================
+  # MongoDB
+  # ======================
+  mongodb:
+    image: mongo:7.0
+    container_name: mongo_db
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+      MONGO_INITDB_DATABASE: smart_product
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ======================
+  # Microservicio Productos
+  # ======================
+  productos-ms:
+    build:
+      context: ./Backend/productos-ms
+      dockerfile: Dockerfile
+    container_name: productos_ms
+    restart: on-failure
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: 9091
+      SPRING_DATA_MONGODB_URI: mongodb://admin:admin123@mongodb:27017/smart_product?authSource=admin
+      MONGODB_DATABASE: smart_product
+      MONGODB_MAX_WAIT_TIME: 120000
+      MONGODB_MIN_CONNECTIONS: 5
+      MONGODB_MAX_CONNECTIONS: 50
+      MONGODB_CONNECT_TIMEOUT: 10000
+      MONGODB_SOCKET_TIMEOUT: 15000
+      API_SECRET: ${API_SECRET:-ezJ1VXdEUkc4YzMu}
+      LOGGING_LEVEL_ROOT: ${LOGGING_LEVEL:-info}
+      LOGGING_LEVEL_APP: ${LOGGING_LEVEL:-info}
+      SPRINGDOC_ENABLED: true
+      SWAGGER_UI_ENABLED: true
+      MANAGEMENT_ENDPOINTS: health,info,metrics
+      HEALTH_SHOW_DETAILS: always
+      HEALTH_MONGO_ENABLED: true
+    ports:
+      - "9091:9091"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/api/v1/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ======================
+  # Microservicio Inventario
+  # ======================
+  inventario-ms:
+    build:
+      context: ./Backend/inventario-ms
+      dockerfile: Dockerfile
+    container_name: inventario_ms
+    restart: on-failure
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: 9092
+      SPRING_DATA_MONGODB_URI: mongodb://admin:admin123@mongodb:27017/smart_inventory?authSource=admin
+      MONGODB_DATABASE: smart_inventory
+      MONGODB_MAX_WAIT_TIME: 120000
+      MONGODB_MIN_CONNECTIONS: 5
+      MONGODB_MAX_CONNECTIONS: 50
+      MONGODB_CONNECT_TIMEOUT: 10000
+      MONGODB_SOCKET_TIMEOUT: 15000
+      PRODUCT_SERVICE_URL: http://productos-ms:9091/api/v1/product
+      API_SECRET: ${API_SECRET:-ezJ1VXdEUkc4YzMu}
+      LOGGING_LEVEL_ROOT: ${LOGGING_LEVEL:-info}
+      LOGGING_LEVEL_APP: ${LOGGING_LEVEL:-info}
+      SPRINGDOC_ENABLED: true
+      SWAGGER_UI_ENABLED: true
+      MANAGEMENT_ENDPOINTS: health,info,metrics
+      HEALTH_SHOW_DETAILS: always
+      HEALTH_MONGO_ENABLED: true
+    ports:
+      - "9092:9092"
+    depends_on:
+      productos-ms:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9092/api/v1/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ======================
+  # Frontend Angular
+  # ======================
+  frontend:
+    build:
+      context: ./Frontend/smartorder
+      dockerfile: Dockerfile
+    container_name: angular_frontend
+    restart: on-failure
+    ports:
+      - "4200:80"
+    environment:
+      - INVENTARIO_API_URL=http://inventario-ms:9092/api/v1
+      - PRODUCTOS_API_URL=http://productos-ms:9091/api/v1
+    depends_on:
+      inventario-ms:
+        condition: service_healthy
+      productos-ms:
+        condition: service_healthy
+    networks:
+      - backend-net
+
+# ======================
+# Volúmenes y redes
+# ======================
+volumes:
+  mongo_data:
+
+networks:
+  backend-net:
+    driver: bridge

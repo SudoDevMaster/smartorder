@@ -1,0 +1,57 @@
+server:
+  port: 9092
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: SmartInventory
+
+  data:
+    mongodb:
+      uri: mongodb://admin:admin123@localhost:27017/smart_inventory?authSource=admin
+      database: smart_inventory
+      connection:
+        max-wait-time: 120000
+        min-connections-per-host: 5
+        max-connections-per-host: 50
+        connect-timeout: 10000
+        socket-timeout: 15000
+
+logging:
+  level:
+    root: info
+    com.vulphex.smartorder: info
+    org.springdoc: info
+    org.springframework.web: info
+    org.springframework.security: info
+
+# Configuración para comunicación con microservicio de productos (desarrollo local)
+product:
+  service:
+    url: http://localhost:9091/api/v1/product
+
+security:
+  api:
+    secret: ezJ1VXdEUkc4YzMu
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# Configuración para health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    mongo:
+      enabled: true

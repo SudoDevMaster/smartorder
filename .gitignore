@@ -1,0 +1,165 @@
+# ==============================================
+# GITIGNORE PRINCIPAL DEL PROYECTO SMARTORDER
+# ==============================================
+
+# ==============================
+# DOCKER Y CONTENEDORES
+# ==============================
+# Docker volumes
+docker-compose.override.yml
+.env
+.env.local
+.env.production
+
+# Volúmenes de MongoDB
+mongo_data/
+mongodb_data/
+
+# Logs de contenedores
+*.log
+
+# ==============================
+# ARCHIVOS DE BACKUP
+# ==============================
+# Backups de MongoDB
+backups/
+*.dump
+*.sql
+
+# Archivos temporales de backup
+backup_*.tar.gz
+backup_*.zip
+
+# ==============================
+# IDE Y EDITORES
+# ==============================
+# IntelliJ IDEA (proyecto completo)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+
+# Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+
+# ==============================
+# OS GENERATED FILES
+# ==============================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.nfs*
+
+# ==============================
+# DOCUMENTACION Y NOTAS
+# ==============================
+# Notas de desarrollo
+notes.md
+TODO.md
+NOTES.txt
+
+# Documentación temporal
+docs/temp/
+*.draft.md
+
+# ==============================
+# SCRIPTS Y HERRAMIENTAS
+# ==============================
+# Scripts de desarrollo local
+start-local.sh
+deploy-local.sh
+*.local.sh
+
+# Archivos de configuración personal
+config.local.*
+
+# ==============================
+# SECURITY Y SECRETS
+# ==============================
+# Archivos de certificados
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+
+# Archivos de configuración con secrets
+application-secrets.yml
+application-local.yml
+.secrets
+
+# JWT keys
+jwt-*.key
+
+# ==============================
+# TESTING Y REPORTS
+# ==============================
+# Test reports
+test-reports/
+coverage-reports/
+test-results/
+
+# Performance testing
+jmeter-results/
+load-test-results/
+
+# ==============================
+# TEMPORARY WORKSPACE FILES
+# ==============================
+# Archivos temporales
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Archivos de swap
+*.swp
+*.swo
+
+# ==============================
+# LOGS GENERALES
+# ==============================
+logs/
+*.log
+error.log
+debug.log
+access.log
+
+# ==============================
+# PACKAGE MANAGERS (si se usan globalmente)
+# ==============================
+node_modules/
+package-lock.json
+
+# ==============================
+# HERRAMIENTAS DE DESARROLLO
+# ==============================
+# SonarQube
+.sonar/
+.scannerwork/
+
+# Newman (Postman CLI)
+newman-results/
+
+# K6 load testing
+k6-results/

@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:9092}
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: SmartInventory
+
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://admin:admin123@mongodb:27017/smart_inventory?authSource=admin}
+      database: ${MONGODB_DATABASE:smart_inventory}
+      connection:
+        max-wait-time: ${MONGODB_MAX_WAIT_TIME:120000}
+        min-connections-per-host: ${MONGODB_MIN_CONNECTIONS:5}
+        max-connections-per-host: ${MONGODB_MAX_CONNECTIONS:50}
+        connect-timeout: ${MONGODB_CONNECT_TIMEOUT:10000}
+        socket-timeout: ${MONGODB_SOCKET_TIMEOUT:15000}
+
+logging:
+  level:
+    root: ${LOGGING_LEVEL_ROOT:info}
+    com.vulphex.smartorder: ${LOGGING_LEVEL_APP:info}
+    org.springdoc: info
+    org.springframework.web: info
+    org.springframework.security: info
+
+# Configuración para comunicación con microservicio de productos
+product:
+  service:
+    url: ${PRODUCT_SERVICE_URL:http://productos-ms:9091/api/v1/product}
+
+security:
+  api:
+    secret: ${API_SECRET:ezJ1VXdEUkc4YzMu}
+
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: ${SWAGGER_UI_ENABLED:true}
+
+# Configuración para health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS:health,info,metrics}
+  endpoint:
+    health:
+      show-details: ${HEALTH_SHOW_DETAILS:always}
+  health:
+    mongo:
+      enabled: ${HEALTH_MONGO_ENABLED:true}
