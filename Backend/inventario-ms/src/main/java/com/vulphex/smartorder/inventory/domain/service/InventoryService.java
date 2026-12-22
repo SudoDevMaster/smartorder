@@ -7,10 +7,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class InventoryService implements IInventoryService {
     @Override
-    public Inventory updateInventory(Inventory inventory, Double valueUpdateInventory, Double productQuantity) {
+    public Inventory updateInventory(Inventory inventory, Double valueUpdateInventory) {
         inventory.validateGeneralFields();
         inventory.verifyStock();
-        inventory.verifyStockWithProductQuantity(productQuantity);
         inventory.decreseQuantity(valueUpdateInventory);
         return inventory;
     }

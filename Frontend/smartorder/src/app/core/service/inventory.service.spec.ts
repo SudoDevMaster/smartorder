@@ -71,13 +71,14 @@ describe('InventoryService', () => {
       const newQuantity = 25;
 
       service.updateQuantity(productId, newQuantity).subscribe(response => {
-        expect(response).toBeDefined();
+        expect(response).toBe('Inventory updated successfully');
       });
 
       const req = httpTestingController.expectOne(`${baseUrl}/${productId}?valueUpdateInventory=${newQuantity}`);
       expect(req.request.method).toBe('PATCH');
       expect(req.request.body).toEqual({});
-      req.flush({ success: true });
+      expect(req.request.responseType).toBe('text');
+      req.flush('Inventory updated successfully');
     });
 
     it('should handle quantity update with zero value', () => {
@@ -85,13 +86,14 @@ describe('InventoryService', () => {
       const newQuantity = 0;
 
       service.updateQuantity(productId, newQuantity).subscribe(response => {
-        expect(response).toBeDefined();
+        expect(response).toBe('Inventory updated successfully');
       });
 
       const req = httpTestingController.expectOne(`${baseUrl}/${productId}?valueUpdateInventory=${newQuantity}`);
       expect(req.request.method).toBe('PATCH');
       expect(req.request.body).toEqual({});
-      req.flush({ success: true });
+      expect(req.request.responseType).toBe('text');
+      req.flush('Inventory updated successfully');
     });
 
     it('should handle negative quantity updates', () => {

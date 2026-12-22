@@ -273,75 +273,34 @@ class InventoryTest {
     }
 
     @Test
-    void whenVerifyStockWithProductQuantity_withValidQuantity_thenSuccess() {
+    void whenDecreaseQuantity_withAllAvailableStock_thenKeepReservedStock() {
         // Given
         Inventory inventory = Inventory.builder()
                 .productUuid("123")
                 .quantity(10.0)
-                .reservedQuantity(2.0)
+                .reservedQuantity(3.0)
                 .build();
 
-        // When/Then
-        assertDoesNotThrow(() -> inventory.verifyStockWithProductQuantity(5.0));
+        // When
+        inventory.decreseQuantity(7.0);
+
+        // Then
+        assertEquals(3.0, inventory.getQuantity());
     }
 
     @Test
-    void whenVerifyStockWithProductQuantity_withNullQuantity_thenThrowException() {
+    void whenDecreaseQuantity_wouldUseReservedStock_thenThrowException() {
         // Given
         Inventory inventory = Inventory.builder()
                 .productUuid("123")
                 .quantity(10.0)
-                .reservedQuantity(2.0)
+                .reservedQuantity(3.0)
                 .build();
 
         // When/Then
         assertThrows(IllegalArgumentException.class, () ->
-                inventory.verifyStockWithProductQuantity(null)
+                inventory.decreseQuantity(8.0)
         );
-    }
-
-    @Test
-    void whenVerifyStockWithProductQuantity_withZeroQuantity_thenThrowException() {
-        // Given
-        Inventory inventory = Inventory.builder()
-                .productUuid("123")
-                .quantity(10.0)
-                .reservedQuantity(2.0)
-                .build();
-
-        // When/Then
-        assertThrows(IllegalArgumentException.class, () ->
-                inventory.verifyStockWithProductQuantity(0.0)
-        );
-    }
-
-    @Test
-    void whenVerifyStockWithProductQuantity_withExcessQuantity_thenThrowException() {
-        // Given
-        Inventory inventory = Inventory.builder()
-                .productUuid("123")
-                .quantity(10.0)
-                .reservedQuantity(2.0)
-                .build();
-
-        // When/Then
-        assertThrows(IllegalArgumentException.class, () ->
-                inventory.verifyStockWithProductQuantity(11.0)
-        );
-    }
-
-    @Test
-    void whenVerifyStockWithProductQuantity_withLessThanReservedQuantity_thenThrowException() {
-        // Given
-        Inventory inventory = Inventory.builder()
-                .productUuid("123")
-                .quantity(10.0)
-                .reservedQuantity(5.0)
-                .build();
-
-        // When/Then
-        assertThrows(IllegalArgumentException.class, () ->
-                inventory.verifyStockWithProductQuantity(4.0)
-        );
+        assertEquals(10.0, inventory.getQuantity());
     }
 }

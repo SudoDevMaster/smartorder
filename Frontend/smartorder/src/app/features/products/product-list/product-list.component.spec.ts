@@ -56,7 +56,7 @@ describe('ProductListComponent', () => {
 
   beforeEach(async () => {
     const productsServiceSpy = jasmine.createSpyObj('ProductsService', ['getAll', 'deleteProduct']);
-    const inventoryServiceSpy = jasmine.createSpyObj('InventoryService', ['updateQuantity']);
+    const inventoryServiceSpy = jasmine.createSpyObj('InventoryService', ['updateQuantity', 'getInventoryByProductId']);
     const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
 
     await TestBed.configureTestingModule({
@@ -205,19 +205,31 @@ describe('ProductListComponent', () => {
   });
 
   describe('openBuyDialog', () => {
+    beforeEach(() => {
+      inventoryService.getInventoryByProductId.and.returnValue(of({
+        uuid: 'inv-123',
+        productUuid: '123',
+        category: 'Electronics',
+        quantity: 9,
+        reservedQuantity: 3,
+        wareHouseLocation: 'ALMACEN_PRINCIPAL',
+        status: 'ACTIVE'
+      }));
+    });
+
     it('should open buy dialog and update quantity', () => {
-      const mockDialogRef = { afterClosed: () => of(8) };
+      const mockDialogRef = { afterClosed: () => of(4) };
       dialog.open.and.returnValue(mockDialogRef as any);
-      inventoryService.updateQuantity.and.returnValue(of({}));
+      inventoryService.updateQuantity.and.returnValue(of('Inventory updated successfully'));
       spyOn(component, 'loadProducts');
 
       component.openBuyDialog(mockProducts[0]);
 
       expect(dialog.open).toHaveBeenCalledWith(jasmine.any(Function), {
         width: '400px',
-        data: mockProducts[0]
+        data: { ...mockProducts[0], quantity: 6 }
       });
-      expect(inventoryService.updateQuantity).toHaveBeenCalledWith('123', 8);
+      expect(inventoryService.updateQuantity).toHaveBeenCalledWith('123', 4);
       expect(component.loadProducts).toHaveBeenCalled();
     });
 

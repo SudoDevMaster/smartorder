@@ -22,8 +22,7 @@ public class Inventory {
     private String status;
 
     public void verifyStock() {
-        Double availableQuantity = quantity - reservedQuantity;
-        if (availableQuantity <= 0) {
+        if (availableQuantity() <= 0) {
             if (reservedQuantity > 0) {
                 throw new OnlyReservedStockException("Product with UUID " + productUuid + " only has reserved stock available.");
             }
@@ -61,10 +60,15 @@ public class Inventory {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity to decrease must be positive");
         }
-        if (quantity > this.quantity) {
-            throw new IllegalArgumentException("Quantity to decrease exceeds available quantity");
+        if (quantity > availableQuantity()) {
+            throw new IllegalArgumentException("Quantity to decrease exceeds available quantity: " + availableQuantity());
         }
         this.quantity -= quantity;
+    }
+
+    // Las unidades reservadas no se pueden vender
+    private double availableQuantity() {
+        return quantity - (reservedQuantity == null ? 0 : reservedQuantity);
     }
 
     public void createUUIDIfNotExists() {
@@ -75,17 +79,5 @@ public class Inventory {
 
     public void initialStatusDefault() {
         this.status = "AVAILABLE";
-    }
-
-    public void verifyStockWithProductQuantity(Double productQuantity) {
-        if (productQuantity == null || productQuantity <= 0) {
-            throw new IllegalArgumentException("No is possible to update inventory with a product quantity less than or equal to zero");
-        }
-        if (productQuantity > this.quantity) {
-            throw new IllegalArgumentException("No is possible to update inventory with a product quantity greater than available quantity");
-        }
-        if(productQuantity <= this.reservedQuantity) {
-            throw new IllegalArgumentException("No is possible to update inventory with a product quantity less than or equal to reserved quantity");
-        }
     }
 }

@@ -14,8 +14,9 @@ export class InventoryService {
   return this.http.get<InventoryResponseDTO>(`${this.baseUrl}/${productUuid}`);
  }
 
-  updateQuantity(productId: string, quantity: number): Observable<any> {
-  return this.http.patch(`${this.baseUrl}/${productId}?valueUpdateInventory=${quantity}`, {});
+  updateQuantity(productId: string, quantity: number): Observable<string> {
+  // El servicio responde con un mensaje de texto, no con JSON
+  return this.http.patch(`${this.baseUrl}/${productId}?valueUpdateInventory=${quantity}`, {}, { responseType: 'text' });
   }
 
   createInventoryRecord(inventoryData: any): Observable<InventoryResponseDTO> {

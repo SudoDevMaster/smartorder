@@ -33,10 +33,9 @@ class InventoryServiceTest {
                 .build();
 
         Double valueUpdateInventory = 3.0;
-        Double productQuantity = 10.0;
 
         // When
-        Inventory result = inventoryService.updateInventory(inventory, valueUpdateInventory, productQuantity);
+        Inventory result = inventoryService.updateInventory(inventory, valueUpdateInventory);
 
         // Then
         assertNotNull(result);
@@ -58,11 +57,10 @@ class InventoryServiceTest {
                 .build();
 
         Double valueUpdateInventory = 11.0; // More than available quantity
-        Double productQuantity = 15.0;
 
         // When/Then
         assertThrows(IllegalArgumentException.class, () ->
-                inventoryService.updateInventory(inventory, valueUpdateInventory, productQuantity)
+                inventoryService.updateInventory(inventory, valueUpdateInventory)
         );
     }
 
@@ -121,23 +119,42 @@ class InventoryServiceTest {
     }
 
     @Test
-    void whenUpdateInventory_withInsufficientProductQuantity_thenThrowException() {
+    void whenUpdateInventory_severalTimes_thenKeepDecreasing() {
         // Given
         Inventory inventory = Inventory.builder()
                 .uuid("inv-123")
                 .productUuid("prod-123")
                 .category("ELECTRONICS")
                 .quantity(10.0)
+                .reservedQuantity(2.0)
                 .wareHouseLocation("WAREHOUSE-A")
                 .status("ACTIVE")
                 .build();
 
-        Double valueUpdateInventory = 5.0;
-        Double productQuantity = 3.0; // Less than update value
+        // When
+        inventoryService.updateInventory(inventory, 3.0);
+        inventoryService.updateInventory(inventory, 4.0);
+
+        // Then
+        assertEquals(3.0, inventory.getQuantity());
+    }
+
+    @Test
+    void whenUpdateInventory_withReservedStock_thenThrowException() {
+        // Given
+        Inventory inventory = Inventory.builder()
+                .uuid("inv-123")
+                .productUuid("prod-123")
+                .category("ELECTRONICS")
+                .quantity(10.0)
+                .reservedQuantity(2.0)
+                .wareHouseLocation("WAREHOUSE-A")
+                .status("ACTIVE")
+                .build();
 
         // When/Then
         assertThrows(IllegalArgumentException.class, () ->
-                inventoryService.updateInventory(inventory, valueUpdateInventory, productQuantity)
+                inventoryService.updateInventory(inventory, 9.0)
         );
     }
 
@@ -155,11 +172,10 @@ class InventoryServiceTest {
                 .build();
 
         Double valueUpdateInventory = -5.0;
-        Double productQuantity = 15.0;
 
         // When/Then
         assertThrows(IllegalArgumentException.class, () ->
-                inventoryService.updateInventory(inventory, valueUpdateInventory, productQuantity)
+                inventoryService.updateInventory(inventory, valueUpdateInventory)
         );
     }
 }

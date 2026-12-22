@@ -43,7 +43,7 @@ public class InventoryUseCase implements IInventoryUseCase {
             Inventory inventory = inventoryMapper.toDomain(inventoryEntity);
             ProductResponseDTO responseDTO = productClient.getProductByUuid(productId);
             validateProductExist(productId, responseDTO);
-            inventoryService.updateInventory(inventory,valueUpdateInventory, responseDTO.getQuantity());
+            inventoryService.updateInventory(inventory, valueUpdateInventory);
             eventMessageUseCase.sendInventoryEventMessage(
                     productId,
                     valueUpdateInventory.intValue(),
