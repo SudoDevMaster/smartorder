@@ -9,7 +9,7 @@ spring:
 
   data:
     mongodb:
-      uri: mongodb://admin:admin123@localhost:27017/smart_inventory?authSource=admin
+      uri: mongodb://admin:admin123@localhost:27017/smart_inventory?authSource=smart_inventory
       database: smart_inventory
       connection:
         max-wait-time: 120000

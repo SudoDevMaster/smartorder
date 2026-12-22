@@ -9,7 +9,7 @@ spring:
 
   data:
     mongodb:
-      uri: mongodb://admin:admin123@localhost:27017/smart_product?authSource=admin
+      uri: mongodb://admin:admin123@localhost:27017/smart_product?authSource=smart_product
       database: smart_product
       connection:
         max-wait-time: 120000

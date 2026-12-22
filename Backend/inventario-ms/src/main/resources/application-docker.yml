@@ -9,7 +9,7 @@ spring:
 
   data:
     mongodb:
-      uri: ${SPRING_DATA_MONGODB_URI:mongodb://admin:admin123@mongodb:27017/smart_inventory?authSource=admin}
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://admin:admin123@mongodb:27017/smart_inventory?authSource=smart_inventory}
       database: ${MONGODB_DATABASE:smart_inventory}
       connection:
         max-wait-time: ${MONGODB_MAX_WAIT_TIME:120000}

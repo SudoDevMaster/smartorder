@@ -37,7 +37,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SERVER_PORT: 9091
-      SPRING_DATA_MONGODB_URI: mongodb://admin:admin123@mongodb:27017/smart_product?authSource=admin
+      SPRING_DATA_MONGODB_URI: mongodb://admin:admin123@mongodb:27017/smart_product?authSource=smart_product
       MONGODB_DATABASE: smart_product
       MONGODB_MAX_WAIT_TIME: 120000
       MONGODB_MIN_CONNECTIONS: 5
@@ -77,7 +77,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SERVER_PORT: 9092
-      SPRING_DATA_MONGODB_URI: mongodb://admin:admin123@mongodb:27017/smart_inventory?authSource=admin
+      SPRING_DATA_MONGODB_URI: mongodb://admin:admin123@mongodb:27017/smart_inventory?authSource=smart_inventory
       MONGODB_DATABASE: smart_inventory
       MONGODB_MAX_WAIT_TIME: 120000
       MONGODB_MIN_CONNECTIONS: 5
@@ -115,10 +115,12 @@ services:
     build:
       context: ./Frontend/smartorder
       dockerfile: Dockerfile
+      args:
+        API_SECRET: ${API_SECRET:-ezJ1VXdEUkc4YzMu}
     container_name: angular_frontend
     restart: on-failure
     ports:
-      - "4200:80"
+      - "4300:80"
     environment:
       - INVENTARIO_API_URL=http://inventario-ms:9092/api/v1
       - PRODUCTOS_API_URL=http://productos-ms:9091/api/v1

@@ -93,7 +93,6 @@ sonarqube {
 	properties {
 		property "sonar.projectKey", "Inventory-MS"
 		property "sonar.host.url", "http://localhost:9000"
-		property "sonar.token", "sqp_7168a99aa3217e190aa8cd1eabafd5230de699f5"
 		property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml"
 
 		// 🔽 Exclusiones de clases que NO deben afectar cobertura
